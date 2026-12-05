@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow"><title>BriefDesk | Freelance intake demo</title>
+<style>
+:root{--bg:#0e1518;--panel:#172125;--line:#34464a;--muted:#a9bdc1;--fg:#f1f6f5;--mint:#a7f2ce;--dim:#849da1;--gold:#ffda8b}
+*{box-sizing:border-box}body{margin:0;color:var(--fg);font:15px/1.55 system-ui,'Segoe UI',sans-serif;background:var(--bg)}button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}button:hover{filter:brightness(1.13)}[hidden]{display:none!important}.frame{max-width:1228px;margin:auto;padding:0 36px}.top{min-height:84px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:10px}.mark{width:37px;height:37px;border:1px solid #4f786f;padding:8px;color:var(--mint);border-radius:8px;display:grid;place-items:center}.brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:720;letter-spacing:-.03em}.chip{font:600 10px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;border:1px solid var(--line);color:var(--muted);padding:7px 10px;border-radius:20px;white-space:nowrap}.chip i{display:inline-block;width:6px;height:6px;background:var(--mint);border-radius:50%;margin-right:7px}
+.hero{position:relative;min-height:255px;padding:48px 0 34px;isolation:isolate;overflow:hidden}.blueprint{position:absolute;height:246px;width:460px;right:-5px;top:3px;z-index:-1;opacity:.47;mask-image:linear-gradient(90deg,transparent 0%,#000 34%)}.eyebrow,.meta{font:650 11px/1.3 ui-monospace,monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--mint)}h1{font-size:clamp(35px,5.6vw,65px);letter-spacing:-.073em;margin:10px 0 9px;line-height:1.04;font-weight:760}h1 span{color:var(--mint)}.hero p{margin:12px 0 0;color:var(--muted);max-width:565px;font-size:16px}.flow{display:flex;gap:10px;align-items:center;margin-top:22px;flex-wrap:wrap;font:600 11px/1.3 ui-monospace,monospace;color:var(--dim)}.flow b{color:var(--fg);font-weight:550}.flow strong{color:var(--mint);font-weight:400}
+.workspace{display:grid;grid-template-columns:1fr 1.07fr;gap:16px;align-items:stretch}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;min-width:0;padding:24px}.cardhead{display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:17px}.meta{color:var(--dim);font-size:10px}.card h2{margin:3px 0 0;font-size:23px;letter-spacing:-.04em;line-height:1.16}.samples{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 15px}.sample,.secondary,.tab{border:1px solid var(--line);border-radius:7px;color:var(--muted);background:#101a1e;padding:6px 10px;font-size:13px;font-weight:580}.sample[aria-pressed=true],.tab[aria-selected=true]{border-color:#638d81;color:var(--mint);background:#213632}.inline{display:flex;justify-content:space-between;gap:10px;align-items:center}label{font-weight:650;font-size:13px}textarea{width:100%;margin:7px 0 0;min-height:163px;resize:vertical;display:block;padding:13px 15px;background:#0f181c;color:var(--fg);border:1px solid var(--line);border-radius:8px;line-height:1.55}.small{color:var(--muted);font-size:12px}.primary{background:var(--mint);border:1px solid transparent;color:#14231d;border-radius:8px;padding:9px 13px;font-weight:750}.primary span{margin-left:9px}.actions{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}.notice{min-height:22px;margin:9px 0 0;color:var(--gold);font-size:13px}.badge{color:var(--gold);border-color:#7f6b49;max-width:100%;white-space:normal}.badge.ready{color:var(--mint);border-color:#588371}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}.tabs button{text-align:left}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.field{border:1px solid var(--line);border-radius:8px;background:#111b20;padding:8px 10px;min-height:61px;overflow-wrap:anywhere}.field .label{display:block;color:var(--muted);font-size:11px}.field strong{font-weight:620;font-size:13px}.field.missing strong{color:#e4c487;font-weight:500}.summary{color:var(--muted);font-size:12px;margin:0 0 10px}.bar{height:4px;background:#34474a;border-radius:5px;margin:4px 0 12px}.bar>span{display:block;height:100%;border-radius:5px;background:var(--mint)}.questions{padding-left:24px;color:var(--fg)}.questions li{margin:8px 0;padding-left:4px}.draft{border:1px solid var(--line);padding:14px;background:#101a1f;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 system-ui,sans-serif}
+footer{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-top:1px solid var(--line);margin:23px 0;color:var(--muted);padding:16px 0 18px;font-size:12px}summary{cursor:pointer;color:var(--mint)}details{max-width:440px}details p{margin-bottom:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:780px){.frame{padding:0 20px}.top{min-height:66px}.hero{padding:30px 0 24px;min-height:0}.blueprint{width:355px;right:-115px;opacity:.23}.workspace{grid-template-columns:1fr}.card{padding:19px}footer{flex-direction:column;gap:10px}}@media(max-width:360px){.frame{padding:0 12px}.card{padding:14px}.fields{grid-template-columns:1fr}}
+</style></head>
+<body><main class="frame"><header class="top"><div class="brand"><div class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 5h6v5H2zm10 5h6v5h-6zM8 7.5h2v5h2" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div>BriefDesk</div><div class="chip"><i></i>Offline prototype</div></header>
+<section class="hero"><svg class="blueprint" viewBox="0 0 460 246" fill="none" aria-hidden="true"><defs><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" stroke="#375951" stroke-width=".55"/></pattern></defs><path fill="url(#grid)" d="M0 0h460v246H0z"/><path d="M116 85h62m59 0h35v-34h79m-79 34v54h79m-79-54h79" stroke="#83cfb4" stroke-width="1.4"/><g stroke="#83cfb4" fill="#132720"><rect x="178" y="65" width="60" height="41" rx="8"/><rect x="351" y="40" width="65" height="22" rx="5"/><rect x="351" y="75" width="65" height="22" rx="5"/><rect x="351" y="128" width="65" height="22" rx="5"/></g><path d="M189 86h12l6-9 6 16 6-7h9m134-35h30m-30 35h39m-39 53h21" stroke="#83cfb4" stroke-width="1.4"/><circle cx="272" cy="85" r="4" fill="#a7f2ce"/></svg><div class="eyebrow">Portfolio project / 01</div><h1>From request to <span>brief.</span></h1><p>Turn a rough client message into a structured brief, focused follow-up questions, and a reply you can review before sending.</p><div class="flow"><b>01 Capture</b><strong>→</strong><b>02 Check scope</b><strong>→</strong><b>03 Review draft</b></div></section>
+<div class="workspace"><section class="card" aria-labelledby="input-title"><div class="cardhead"><div><div class="meta">01 / Client message</div><h2 id="input-title">Project intake</h2></div></div><div id="examples" class="samples" aria-label="Example requests"></div><form id="form"><div class="inline"><label for="request">Client request</label><span id="count" class="small"></span></div><textarea id="request" maxlength="1600" placeholder="Paste an English request to check scope." aria-describedby="hint"></textarea><div id="hint" class="small">Try an example or paste your own. Use fictional details for a demo.</div><div class="actions"><button type="submit" class="primary">Analyze request <span aria-hidden="true">→</span></button><button type="button" class="secondary" id="clear">Clear</button></div><p id="notice" class="notice" role="status"></p></form></section>
+<section class="card" aria-labelledby="output-title"><div class="cardhead"><div><div class="meta">02 / Review workspace</div><h2 id="output-title">Intake review</h2></div><span id="badge" class="badge chip">Sample</span></div><p id="empty" class="small" hidden>Analyze a request to see the brief and reply draft here.</p><div id="result"><p id="status" class="sr" role="status"></p><div class="tabs" aria-label="Review views" role="tablist"><button class="tab" id="tab-brief" type="button" role="tab" aria-selected="true" aria-controls="brief">Brief</button><button class="tab" id="tab-questions" type="button" role="tab" aria-selected="false" aria-controls="questions">Questions</button><button class="tab" id="tab-reply" type="button" role="tab" aria-selected="false" aria-controls="reply">Reply draft</button></div><div id="brief" role="tabpanel" aria-labelledby="tab-brief"><p id="summary" class="summary"></p><div class="bar" aria-hidden="true"><span id="meter"></span></div><div id="fields" class="fields"></div></div><div id="questions" role="tabpanel" aria-labelledby="tab-questions" hidden><ol id="list" class="questions"></ol></div><div id="reply" role="tabpanel" aria-labelledby="tab-reply" hidden><p class="summary">Human review required. Nothing is sent from this demo.</p><p id="draft" class="draft"></p><button class="secondary" id="copy" type="button">Copy reply</button> <span id="copy-status" class="small" role="status"></span></div><div class="actions"><button class="secondary" id="export" type="button">Download result JSON</button></div></div></section></div>
+<footer><span>BriefDesk / Portfolio demo / Ali Afshari</span><details><summary>What this demo runs</summary><p>English pattern matching runs locally in your browser. The prototype does not call a live AI model, hide missing details, or send messages. Some phrasing won't match; review the output before using it.</p></details></footer></main>
+<script>const examples = {
+  Poster: 'We need 1 luxury perfume poster for our Instagram feed. The tone should feel dark and editorial. First review by Friday.',
+  Reel: 'We need 1 product reel for Instagram Reels, 15 seconds, 9:16. The deadline is December 20. We have three product clips and a logo.',
+  Website: 'We need 1 landing page for a coffee subscription. The main goal is to collect email sign-ups. We already have a logo and product photography.'
+};
+function analyze(raw) {
+  const clean = raw.trim();
+  if (clean.length < 12) return null;
+  const has = (pattern) => pattern.test(clean);
+  const match = (pattern) => clean.match(pattern)?.[1]?.trim() || null;
+  const website = has(/\b(landing page|website|site redesign|web page)\b/i);
+  const video = has(/\b(videos?|reels?|trailers?|teasers?|footage)\b/i);
+  const image = has(/\b(posters?|thumbnails?|banners?|covers?|images?|graphics?|product photos?)\b/i);
+  const kinds = [website && 'Website', video && 'Video', image && 'Image'].filter(Boolean);
+  const kind = kinds.length === 1 ? kinds[0] : null;
+  const quantity = match(/\b(\d{1,2}|one|two|three|four|five)\s+(?:[a-z-]+\s+){0,3}(?:landing pages?|websites?|posters?|reels?|videos?|thumbnails?|banners?|images?)\b/i);
+  const format = match(/\b(\d{1,5}\s*[x×]\s*\d{1,5}|(?:1\s*:\s*1|4\s*:\s*5|9\s*:\s*16|16\s*:\s*9))\b/i);
+  const runtime = match(/\b(\d{1,3}\s*(?:seconds?|minutes?|secs?|mins?))\b/i);
+  const deadline = match(/\b(?:by\s+|due\s+(?:on\s+)?|deadline\s+is\s+|deadline:\s*)(today|tomorrow|(?:next\s+)?(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)|(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2}(?:,\s*\d{4})?|\d{4}-\d{2}-\d{2})(?=\b)/i);
+  const assets = match(/\b(?:we|i)\s+(?:already\s+)?have\s+([^.!?\n]{2,130})/i);
+  const goal = match(/\b(?:goal is to|goal:|purpose is to)\s*([^.!?\n]{2,110})/i);
+  const channel = match(/\b(Instagram Reels|Instagram(?: feed| Stories)?|TikTok|YouTube(?: Shorts)?|LinkedIn|Facebook)\b/i);
+  const base = [
+    {label:'Deliverable', value:kind, question:kinds.length>1?'Which deliverable should we scope first?':'What deliverable do you need: an image, a video, or a website?'},
+    {label:'Quantity', value:quantity, question:'How many deliverables do you need?'},
+    {label:'Deadline', value:deadline, question:'When do you need the first version?'}
+  ];
+  const specific = kind === 'Image' ? [
+    {label:'Output size',value:format,question:'What dimensions or aspect ratio should the final image use?'},
+    {label:'Channel',value:channel,question:'Where will the image be published?'}
+  ] : kind === 'Video' ? [
+    {label:'Duration',value:runtime,question:'What should the final runtime be?'},
+    {label:'Frame format',value:format,question:'What aspect ratio should the video use?'},
+    {label:'Channel',value:channel,question:'Where will the video be published?'}
+  ] : kind === 'Website' ? [
+    {label:'Primary goal',value:goal,question:'What is the main action visitors should take?'},
+    {label:'Page scope',value:has(/\blanding page\b/i)?'Single landing page':null,question:'Which pages or features should be included?'}
+  ] : [];
+  const fields = [...base,...specific,{label:'Source assets',value:assets,question:'Which source files can you share, such as a logo, brand assets, or product footage?'}];
+  const questions = fields.filter(f=>!f.value).slice(0,3).map(f=>f.question);
+  const confirmed = fields.filter(f=>f.value).length;
+  const intro = kind === 'Image' ? 'Thanks for sharing the design brief.' : kind === 'Video' ? 'Thanks for sharing the video brief.' : kind === 'Website' ? 'Thanks for outlining the website project.' : 'Thanks for reaching out.';
+  const draft = questions.length ? intro+' To confirm the scope before I quote, could you clarify the following?\n\n'+questions.map((q,i)=>(i+1)+'. '+q).join('\n')+'\n\nOnce I have those details, I can suggest the next steps.' : intro+' I have enough detail for an initial review. Please share the source assets when convenient so I can confirm the scope and send a quote.';
+  return {kind, status:questions.length?'Needs clarification':'Ready to review', confirmed, total:fields.length, fields:fields.map(({label,value})=>({label,value})),questions,draft,executionMode:'offline-rules',humanReviewRequired:true};
+}
+
+const $=id=>document.getElementById(id);
+let current=null;
+const buttons=Array.from(document.querySelectorAll('[role=tab]'));
+function setTab(key) { for(const b of buttons){const active=b.id==='tab-'+key;b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1;$(b.getAttribute('aria-controls')).hidden=!active;} }
+buttons.forEach((b,i)=>{b.addEventListener('click',()=>setTab(b.id.slice(4)));b.addEventListener('keydown',e=>{const target=e.key==='Home'?0:e.key==='End'?2:e.key==='ArrowRight'?(i+1)%3:e.key==='ArrowLeft'?(i+2)%3:-1;if(target<0)return;e.preventDefault();buttons[target].click();buttons[target].focus();});});
+function plain(tag,text,cls){const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node;}
+function updateCount(){$('count').textContent=$('request').value.length+' / 1600';}
+function render(res) {
+ current=res;$('result').hidden=!res;$('empty').hidden=!!res;
+ $('badge').textContent=res?res.status:'Not analyzed';$('badge').classList.toggle('ready',!!res&&!res.questions.length);
+ $('copy-status').textContent='';
+ if(!res)return;
+ $('summary').textContent=res.confirmed+' of '+res.total+' brief fields captured';
+ $('status').textContent='Analysis complete. '+res.status+'. '+$('summary').textContent+'.';
+ $('meter').style.width=(100*res.confirmed/res.total)+'%';
+ $('fields').replaceChildren(...res.fields.map(f=>{const item=plain('div','',f.value?'field':'field missing');item.append(plain('span',f.label,'label'),plain('strong',f.value||'Not provided'));return item;}));
+ $('list').replaceChildren(...(res.questions.length?res.questions:['No blocking questions found. Check the brief and source assets before quoting.']).map(q=>plain('li',q)));
+ $('draft').textContent=res.draft;
+}
+function choose(key){
+ for(const b of $('examples').children)b.setAttribute('aria-pressed',String(b.textContent===key));
+ $('request').value=examples[key];$('notice').textContent='';updateCount();render(analyze(examples[key]));setTab('brief');
+}
+for(const key of Object.keys(examples)){const b=plain('button',key,'sample');b.type='button';b.addEventListener('click',()=>choose(key));$('examples').append(b);}
+$('request').addEventListener('input',()=>{updateCount();for(const b of $('examples').children)b.setAttribute('aria-pressed','false');render(null);$('notice').textContent='';});
+$('form').addEventListener('submit',e=>{e.preventDefault();const res=analyze($('request').value);$('notice').textContent=res?'':'Enter a request with at least 12 characters.';render(res);if(res)setTab('brief');else $('request').focus();});
+$('clear').addEventListener('click',()=>{$('request').value='';$('request').dispatchEvent(new Event('input'));$('request').focus();});
+$('export').addEventListener('click',()=>{if(!current)return;const url=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='briefdesk-result.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);});
+$('copy').addEventListener('click',async()=>{if(!current)return;try{await navigator.clipboard.writeText(current.draft);$('copy-status').textContent='Reply copied.';}catch{const sel=getSelection(),range=document.createRange();range.selectNodeContents($('draft'));sel.removeAllRanges();sel.addRange(range);$('copy-status').textContent='Draft selected. Press Ctrl+C or Command+C.';}});
+choose('Poster');
+</script></body></html>
